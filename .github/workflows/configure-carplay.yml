@@ -3,6 +3,9 @@ name: Configure CarPlay
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   configure:
     runs-on: macos-latest
@@ -17,5 +20,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add .
-          git commit -m "Enable CarPlay scene"
+          git commit -m "Enable CarPlay scene" || echo "No changes"
           git push
